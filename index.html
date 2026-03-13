@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Quality childcare and early learning in Philadelphia. Enrolling infants through pre-K.">
-    <title>Daycare Name | Early Learning Center</title>
+    <meta name="description" content="ALLYZ WORLD OF KNOWLEDGE - Quality childcare and early learning in Philadelphia. Enrolling infants through pre-K.">
+    <title>ALLYZ WORLD OF KNOWLEDGE | Early Learning Center</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -132,9 +132,30 @@
             align-items: center;
         }
 
-        .logo-img {
-            height: 55px;
-            width: auto;
+        .logo-text {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.2s;
+        }
+
+        .logo-text:hover {
+            transform: scale(1.02);
+        }
+
+        .logo-text .logo-icon {
+            font-size: 1.75rem;
+        }
+
+        .logo-text span:last-child {
+            background: linear-gradient(135deg, var(--primary), var(--coral));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         nav {
@@ -523,7 +544,13 @@
             margin-bottom: 40px;
         }
 
-        .footer-logo { height: 50px; margin-bottom: 16px; filter: brightness(0) invert(1); }
+        .footer-logo-text {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 16px;
+        }
         .footer-brand p { color: rgba(255, 255, 255, 0.7); }
         .footer-links h4 { margin-bottom: 16px; color: white; }
         .footer-links a { display: block; color: rgba(255, 255, 255, 0.7); margin-bottom: 8px; transition: color 0.2s; }
@@ -548,8 +575,9 @@
     <!-- HEADER -->
     <header>
         <div class="container header-content">
-            <a href="#" class="logo-container">
-                <img src="images/logo.png" alt="Daycare Logo" class="logo-img">
+            <a href="#" class="logo-text">
+                <span class="logo-icon">🌟</span>
+                <span>ALLYZ WORLD OF KNOWLEDGE</span>
             </a>
             <nav>
                 <a href="#programs">Programs</a>
@@ -743,7 +771,7 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
-                    <img src="images/logo.png" alt="Logo" class="footer-logo">
+                    <div class="footer-logo-text">🌟 ALLYZ WORLD OF KNOWLEDGE</div>
                     <p>Quality childcare and early learning for Philadelphia families.</p>
                 </div>
                 <div class="footer-links">
@@ -765,7 +793,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Daycare Name. All rights reserved.</p>
+                <p>&copy; 2026 ALLYZ WORLD OF KNOWLEDGE. All rights reserved.</p>
             </div>
         </div>
     </footer>
