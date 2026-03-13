@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Quality childcare and early learning in Philadelphia. Enrolling infants through pre-K.">
+    <title>Daycare Name | Early Learning Center</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #7c3aed;
+            --primary-light: #a78bfa;
+            --secondary: #3b82f6;
+            --accent-yellow: #fbbf24;
+            --accent-pink: #ec4899;
+            --accent-green: #10b981;
+            --accent-orange: #f97316;
+            --background: #ffffff;
+            --surface: #f8fafc;
+            --surface-warm: #fef3c7;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --font-heading: 'Baloo 2', cursive;
+            --font-body: 'Nunito', sans-serif;
+            --radius: 12px;
+            --radius-lg: 24px;
+            --radius-full: 9999px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text);
+            background: var(--background);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        h1 { font-size: clamp(2rem, 5vw, 3rem); }
+        h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+        h3 { font-size: clamp(1.25rem, 3vw, 1.5rem); }
+
+        p { color: var(--text-light); max-width: 65ch; }
+        a { color: var(--primary); text-decoration: none; }
+        img { max-width: 100%; height: auto; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section { padding: 80px 20px; }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 32px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 4px 14px rgba(124, 58, 237, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.5);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 3px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 12px 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        nav a {
+            color: var(--text);
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        nav a:hover { color: var(--primary); }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white !important;
+            padding: 12px 24px;
+            border-radius: var(--radius-full);
+        }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .logo-img { height: 40px; }
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            background: linear-gradient(135deg, #ede9fe 0%, #fef3c7 50%, #fce7f3 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: var(--accent-yellow);
+            border-radius: 50%;
+            top: -150px;
+            right: -150px;
+            opacity: 0.15;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: var(--accent-pink);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -100px;
+            opacity: 0.15;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .trust-badges {
+            display: flex;
+            gap: 24px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .trust-badge .icon {
+            width: 36px;
+            height: 36px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            font-size: 1rem;
+        }
+
+        .hero-image {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-text p { margin: 0 auto 32px; }
+            .hero-buttons { justify-content: center; }
+            .trust-badges { justify-content: center; }
+        }
+
+        /* PROGRAMS */
+        .programs {
+            background: var(--background);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 { margin-bottom: 12px; }
+        .section-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, var(--accent-yellow), var(--accent-orange));
+            color: white;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 16px;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+        }
+
+        .program-card {
+            background: var(--surface);
+            padding: 32px 28px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .program-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .program-card.infants { border-color: #fce7f3; }
+        .program-card.toddlers { border-color: #fef3c7; }
+        .program-card.preschool { border-color: #dbeafe; }
+        .program-card.prek { border-color: #d1fae5; }
+
+        .program-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2.5rem;
+        }
+
+        .program-card.infants .program-icon { background: #fce7f3; }
+        .program-card.toddlers .program-icon { background: #fef3c7; }
+        .program-card.preschool .program-icon { background: #dbeafe; }
+        .program-card.prek .program-icon { background: #d1fae5; }
+
+        .program-card h3 { margin-bottom: 8px; }
+        .program-age {
+            color: var(--text-light);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        /* WHY US */
+        .why-us {
+            background: linear-gradient(135deg, #ede9fe 0%, #fef3c7 100%);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+        }
+
+        .why-card {
+            background: white;
+            padding: 32px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .why-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.75rem;
+        }
+
+        /* TESTIMONIALS */
+        .testimonials {
+            background: var(--background);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 32px;
+        }
+
+        .testimonial-card {
+            background: var(--surface);
+            padding: 32px;
+            border-radius: var(--radius-lg);
+            border-left: 4px solid var(--primary);
+        }
+
+        .testimonial-quote {
+            font-style: italic;
+            font-size: 1.0625rem;
+            margin-bottom: 24px;
+            color: var(--text);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-avatar {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-orange));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-family: var(--font-heading);
+        }
+
+        .testimonial-name { font-weight: 700; }
+        .testimonial-role { font-size: 0.875rem; color: var(--text-light); }
+
+        /* FAQ */
+        .faq {
+            background: var(--surface);
+        }
+
+        .faq-grid {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 16px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .faq-question {
+            padding: 20px 24px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-heading);
+        }
+
+        .faq-answer {
+            padding: 0 24px 20px;
+            color: var(--text-light);
+        }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+        }
+
+        .cta-section h2 { margin-bottom: 16px; position: relative; z-index: 1; }
+        .cta-section p { color: rgba(255, 255, 255, 0.9); margin: 0 auto 32px; position: relative; z-index: 1; }
+        .cta-section .btn-primary { background: white; color: var(--primary); position: relative; z-index: 1; }
+
+        /* FOOTER */
+        footer {
+            background: var(--text);
+            color: white;
+            padding: 60px 20px 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo { height: 50px; margin-bottom: 16px; filter: brightness(0) invert(1); }
+        .footer-brand p { color: rgba(255, 255, 255, 0.7); }
+        .footer-links h4 { margin-bottom: 16px; color: white; }
+        .footer-links a { display: block; color: rgba(255, 255, 255, 0.7); margin-bottom: 8px; }
+        .footer-links a:hover { color: white; }
+        .footer-links p { color: rgba(255, 255, 255, 0.7); line-height: 1.8; }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .footer-content { grid-template-columns: 1fr; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo-container">
+                <img src="images/logo.png" alt="Daycare Logo" class="logo-img">
+            </a>
+            <nav>
+                <a href="#programs">Programs</a>
+                <a href="#why-us">Why Us</a>
+                <a href="#testimonials">Reviews</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contact" class="nav-cta">Schedule Tour</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Where <span>Little Minds</span> Grow Big Dreams</h1>
+                    <p>A nurturing environment where your child learns, plays, and thrives. Quality early education for infants through pre-K.</p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-primary">📅 Schedule a Tour</a>
+                        <a href="#programs" class="btn btn-secondary">Our Programs</a>
+                    </div>
+                    <div class="trust-badges">
+                        <div class="trust-badge">
+                            <span class="icon">✓</span>
+                            <span>State Licensed</span>
+                        </div>
+                        <div class="trust-badge">
+                            <span class="icon">🎓</span>
+                            <span>Certified Teachers</span>
+                        </div>
+                        <div class="trust-badge">
+                            <span class="icon">❤️</span>
+                            <span>Years of Experience</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div style="background: linear-gradient(135deg, #fce7f3, #dbeafe); height: 450px; display: flex; align-items: center; justify-content: center; color: var(--text-light); font-size: 1.25rem; text-align: center;">
+                        📸<br>Hero Image
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRAMS -->
+    <section class="programs" id="programs">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Our Programs</span>
+                <h2>Age-Appropriate Learning</h2>
+                <p>Each program designed for your child's developmental stage</p>
+            </div>
+            <div class="programs-grid">
+                <div class="program-card infants">
+                    <div class="program-icon">👶</div>
+                    <h3>Infants</h3>
+                    <p class="program-age">6 weeks - 12 months</p>
+                    <p>Loving care with sensory play, tummy time, and individualized attention.</p>
+                </div>
+                <div class="program-card toddlers">
+                    <div class="program-icon">🧒</div>
+                    <h3>Toddlers</h3>
+                    <p class="program-age">1 - 2 years</p>
+                    <p>Exploration, language development, and beginning social skills.</p>
+                </div>
+                <div class="program-card preschool">
+                    <div class="program-icon">🎨</div>
+                    <h3>Preschool</h3>
+                    <p class="program-age">3 - 4 years</p>
+                    <p>Structured learning with art, music, early literacy, and math concepts.</p>
+                </div>
+                <div class="program-card prek">
+                    <div class="program-icon">📚</div>
+                    <h3>Pre-K</h3>
+                    <p class="program-age">4 - 5 years</p>
+                    <p>School readiness with reading prep, STEM activities, and confidence building.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="why-us" id="why-us">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Why Choose Us</span>
+                <h2>Why Families Trust Us</h2>
+                <p>More than childcare — a foundation for life</p>
+            </div>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">🛡️</div>
+                    <h3>Safety First</h3>
+                    <p>Secure facility, background-checked staff, and strict health protocols.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">👩‍🎓</div>
+                    <h3>Qualified Teachers</h3>
+                    <p>Certified early childhood educators with CPR/First Aid training.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">📖</div>
+                    <h3>Play-Based Curriculum</h3>
+                    <p>Learning through play with proven developmental milestones.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">🥗</div>
+                    <h3>Nutritious Meals</h3>
+                    <p>Healthy breakfast, lunch, and snacks included daily.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Parent Reviews</span>
+                <h2>What Parents Say</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">"The teachers here truly care about every child. My daughter has grown so much in just 6 months!"</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">SM</div>
+                        <div>
+                            <div class="testimonial-name">Sarah M.</div>
+                            <div class="testimonial-role">Parent of Emma, 3</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">"Best decision we made for our son. He comes home happy and excited every day."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JT</div>
+                        <div>
+                            <div class="testimonial-name">James T.</div>
+                            <div class="testimonial-role">Parent of Marcus, 4</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">FAQ</span>
+                <h2>Common Questions</h2>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">What are your hours? ⏰</div>
+                    <div class="faq-answer">We're open Monday through Friday, 6:30 AM to 6:00 PM. Full-time and part-time options available.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">What's included in tuition? 💰</div>
+                    <div class="faq-answer">Tuition includes all meals, snacks, and enrichment activities. No hidden fees.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">How do I enroll? 📝</div>
+                    <div class="faq-answer">Schedule a tour first. We'll show you around and guide you through the enrollment process.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">What safety measures do you have? 🛡️</div>
+                    <div class="faq-answer">Secure entry, background-checked staff, regular safety drills, and strict illness policies.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2>Ready to Tour Our Center?</h2>
+            <p>See our classrooms, meet our teachers, and feel the warmth yourself.</p>
+            <a href="#" class="btn btn-primary">📅 Schedule Your Tour</a>
+            <p style="margin-top: 24px; font-size: 0.875rem; opacity: 0.8;">
+                Or call: <strong>(215) 555-0123</strong>
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="images/logo.png" alt="Logo" class="footer-logo">
+                    <p>Quality childcare and early learning for Philadelphia families.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="#programs">Programs</a>
+                    <a href="#why-us">Why Us</a>
+                    <a href="#testimonials">Reviews</a>
+                    <a href="#faq">FAQ</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <a href="tel:+12155550123">(215) 555-0123</a>
+                    <a href="mailto:info@example.com">info@example.com</a>
+                    <p>Philadelphia, PA</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Hours</h4>
+                    <p>Mon - Fri: 6:30am - 6pm<br>Sat - Sun: Closed</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Daycare Name. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
